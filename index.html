@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance</title>
+</head>
+<body>
+
+<h2>Attendance Data</h2>
+
+<button onclick="loadData()">Load Data</button>
+
+<table border="1" id="table"></table>
+
+<script>
+
+const url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRZci9P_W3CtE7aY5earUz2P7v5ZiYMvRxXVRlBCJXPveOFhLSJN8y9y3rxKv2BjwEzL8odewvNG1YW/pub?gid=0&single=true&output=csv";
+
+function loadData() {
+
+fetch(url)
+.then(res => res.text())
+.then(data => {
+
+    let rows = data.split("\n");
+    let table = document.getElementById("table");
+
+    table.innerHTML = "";
+
+    rows.forEach(row => {
+        let cols = row.split(",");
+        let tr = "<tr>";
+
+        cols.forEach(col => {
+            tr += "<td>" + col + "</td>";
+        });
+
+        tr += "</tr>";
+        table.innerHTML += tr;
+    });
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
